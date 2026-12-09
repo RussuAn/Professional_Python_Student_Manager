@@ -62,8 +62,8 @@ def statistics_numpy(values: Iterable[float]) -> dict[str, float]:
         raise ValueError("Cannot calculate statistics for empty data")
     return {
         "average": float(array.mean()),
-        "minimum": float(array.min()),
-        "maximum": float(array.max()),
+        "minimum": float(np.min(array)),
+        "maximum": float(np.max(array)),
         "std": float(array.std()),
     }
 
