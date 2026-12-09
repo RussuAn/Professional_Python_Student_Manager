@@ -1,4 +1,5 @@
 """Validation of external student rows before domain conversion."""
+
 from __future__ import annotations
 
 from math import isfinite

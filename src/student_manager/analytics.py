@@ -1,4 +1,5 @@
 """Baseline and NumPy-optimized statistics for large student datasets."""
+
 from __future__ import annotations
 
 import math

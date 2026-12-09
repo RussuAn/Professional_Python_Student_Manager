@@ -1,4 +1,5 @@
 """Canonical immutable data-transfer record shared by CSV, analytics and benchmarks."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass

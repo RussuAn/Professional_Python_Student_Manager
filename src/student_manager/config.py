@@ -1,4 +1,5 @@
 """Environment-based production settings; secrets stay outside source control."""
+
 from __future__ import annotations
 
 from functools import lru_cache

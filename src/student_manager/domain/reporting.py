@@ -1,4 +1,5 @@
 """Polymorphic report strategies based on an abstract base class."""
+
 from abc import ABC, abstractmethod
 from collections.abc import Sequence
 
@@ -19,16 +20,13 @@ class TableReport(StudentReport):
 
     def render(self, students: Sequence[StudentEntity]) -> str:
         header = (
-            f"{self.title}\n"
-            f"{'ID':<5} {'Прізвище та ім’я':<25} "
-            f"{'Група':<10} {'Середній бал':>12}"
+            f"{self.title}\n{'ID':<5} {'Прізвище та ім’я':<25} {'Група':<10} {'Середній бал':>12}"
         )
         lines = [header]
         for student in students:
             grade = "немає" if student.average_grade is None else f"{student.average_grade:.2f}"
             lines.append(
-                f"{student.id:<5} {student.full_name:<25} "
-                f"{student.group.name:<10} {grade:>12}"
+                f"{student.id:<5} {student.full_name:<25} {student.group.name:<10} {grade:>12}"
             )
         if not students:
             lines.append("Студентів немає.")

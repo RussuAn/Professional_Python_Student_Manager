@@ -1,4 +1,5 @@
 """Async HTTPX client with tasks, gather, semaphore, timeout and retry."""
+
 from __future__ import annotations
 
 import asyncio
@@ -48,6 +49,7 @@ async def fetch_group_statistics(
         raise ValueError("concurrency має бути додатним")
     semaphore = asyncio.Semaphore(concurrency)
     async with httpx.AsyncClient(timeout=timeout, transport=transport) as client:
+
         async def fetch_one(group_id: int) -> dict[str, Any]:
             async with semaphore:
                 return await fetch_with_retry(

@@ -1,4 +1,5 @@
 """Thread/process and I/O-bound experiments with Windows spawn-safe workers."""
+
 from __future__ import annotations
 
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
@@ -27,8 +28,7 @@ def process_scores(grades: list[float], workers: int = 4, rounds: int = 32) -> l
         return []
     chunk_size = max(1, (len(grades) + workers * 3 - 1) // (workers * 3))
     chunks = [
-        (grades[index:index + chunk_size], rounds)
-        for index in range(0, len(grades), chunk_size)
+        (grades[index : index + chunk_size], rounds) for index in range(0, len(grades), chunk_size)
     ]
     with ProcessPoolExecutor(max_workers=workers) as pool:
         parts = list(pool.map(_score_chunk, chunks))

@@ -1,4 +1,5 @@
 """Adapter that persists the validated CSV stream into the shared SQLite database."""
+
 from __future__ import annotations
 
 import logging

@@ -1,4 +1,5 @@
 """Small reusable decorators used by the functional decomposition exercise."""
+
 from __future__ import annotations
 
 from collections.abc import Callable

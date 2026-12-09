@@ -1,4 +1,5 @@
 """Object-oriented domain entities used by the in-memory domain workflow."""
+
 from __future__ import annotations
 
 from collections.abc import Iterator

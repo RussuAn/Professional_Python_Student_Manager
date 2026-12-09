@@ -1,4 +1,5 @@
 """SQLAlchemy engine factories with SQLite foreign-key enforcement."""
+
 from __future__ import annotations
 
 from pathlib import Path
@@ -15,9 +16,11 @@ def engine_from_url(url: str) -> Engine:
         database_path.parent.mkdir(parents=True, exist_ok=True)
     engine = create_engine(url, echo=False, pool_pre_ping=True)
     if engine.dialect.name == "sqlite":
+
         @event.listens_for(engine, "connect")
         def enable_foreign_keys(connection, _record) -> None:
             connection.execute("PRAGMA foreign_keys=ON")
+
     return engine
 
 

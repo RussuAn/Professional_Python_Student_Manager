@@ -1,4 +1,5 @@
 """Fail-fast YAML configuration for the CSV-to-JSON pipeline."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass

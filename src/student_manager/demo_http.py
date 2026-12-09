@@ -1,4 +1,5 @@
 """Reproducible HTTPX demo against the local FastAPI application."""
+
 from __future__ import annotations
 
 import asyncio

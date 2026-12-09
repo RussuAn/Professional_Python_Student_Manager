@@ -1,4 +1,5 @@
 """Import counters shared by streaming pipeline stages."""
+
 from dataclasses import dataclass
 
 

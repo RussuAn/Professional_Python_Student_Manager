@@ -1,4 +1,5 @@
 """Generic in-memory repository used for isolated domain workflows and tests."""
+
 from __future__ import annotations
 
 from typing import Generic

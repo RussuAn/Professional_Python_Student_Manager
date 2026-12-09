@@ -1,4 +1,5 @@
 """Streaming JSON export with atomic replacement after successful completion."""
+
 from __future__ import annotations
 
 import json

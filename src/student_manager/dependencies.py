@@ -1,4 +1,5 @@
 """FastAPI dependency providers for database sessions."""
+
 from __future__ import annotations
 
 from collections.abc import Generator

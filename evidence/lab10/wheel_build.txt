@@ -1,3 +1,0 @@
-Wheel build completed successfully with setuptools.build_meta.build_wheel('dist').
-Output: student_manager-1.0.0-py3-none-any.whl
-The wheel contains student_manager, domain, import_export, processing, performance and benchmarks packages.

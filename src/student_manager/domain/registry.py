@@ -1,4 +1,5 @@
 """In-memory registry that depends on a repository protocol, not its implementation."""
+
 from __future__ import annotations
 
 from collections.abc import Iterator
@@ -43,7 +44,8 @@ class StudentRegistry:
         group: GroupValue | None = None,
     ) -> list[StudentEntity]:
         return [
-            student for student in self
+            student
+            for student in self
             if (last_name is None or student.last_name.casefold() == last_name.strip().casefold())
             and (group is None or student.group == group)
         ]

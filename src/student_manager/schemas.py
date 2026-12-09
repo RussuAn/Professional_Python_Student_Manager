@@ -1,4 +1,5 @@
 """Pydantic request/response contracts for the REST API."""
+
 from __future__ import annotations
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator

@@ -1,4 +1,5 @@
 """Domain services with injected repository and notification dependencies."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass, field

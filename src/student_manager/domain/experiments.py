@@ -1,4 +1,5 @@
 """Lab 04 demonstrations: dependency injection and composition versus inheritance."""
+
 from __future__ import annotations
 
 import csv

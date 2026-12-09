@@ -1,4 +1,5 @@
 """Versioned cache of group statistics with explicit invalidation on mutations."""
+
 from __future__ import annotations
 
 from dataclasses import replace

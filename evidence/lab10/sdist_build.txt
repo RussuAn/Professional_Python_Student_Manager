@@ -1,2 +1,0 @@
-Source distribution build completed successfully with setuptools.build_meta.build_sdist('dist').
-Output: student_manager-1.0.0.tar.gz

@@ -1,4 +1,5 @@
 """SQLAlchemy persistence entities for groups and students."""
+
 from __future__ import annotations
 
 from sqlalchemy import CheckConstraint, Float, ForeignKey, String

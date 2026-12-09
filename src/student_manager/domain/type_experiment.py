@@ -1,4 +1,5 @@
 """Run mypy against a deliberately incorrect snippet, then its corrected version."""
+
 from __future__ import annotations
 
 import subprocess
@@ -6,7 +7,7 @@ import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-BROKEN = '''from student_manager.domain.entities import StudentEntity
+BROKEN = """from student_manager.domain.entities import StudentEntity
 from student_manager.domain.repositories import InMemoryRepository
 from student_manager.domain.value_objects import GroupValue
 
@@ -17,9 +18,9 @@ def average() -> float:
 
 repository = InMemoryRepository[StudentEntity]()
 repository.add(GroupValue(1, "ФЕП-32"))
-'''
+"""
 
-FIXED = '''from student_manager.domain.entities import StudentEntity
+FIXED = """from student_manager.domain.entities import StudentEntity
 from student_manager.domain.repositories import InMemoryRepository
 from student_manager.domain.value_objects import GroupValue
 
@@ -30,7 +31,7 @@ def average() -> float:
 
 repository = InMemoryRepository[StudentEntity]()
 repository.add(StudentEntity(student_id, "Марія", "Дорош", GroupValue(1, "ФЕП-32")))
-'''
+"""
 
 
 def check(path: Path) -> subprocess.CompletedProcess[str]:

@@ -1,4 +1,5 @@
 """Lazy CSV pipeline reusing the single import reader and validator implementation."""
+
 from __future__ import annotations
 
 from collections.abc import Iterable, Iterator

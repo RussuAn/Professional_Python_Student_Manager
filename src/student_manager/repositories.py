@@ -1,4 +1,5 @@
 """SQLAlchemy repositories; persistence queries stay outside the service layer."""
+
 from __future__ import annotations
 
 from collections.abc import Iterable
@@ -7,6 +8,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
 from student_manager.models import Group, Student
+from student_manager.domain.value_objects import normalize_group_name
 
 
 class GroupRepository:
@@ -34,8 +36,17 @@ class GroupRepository:
         return self.session.get(Group, group_id)
 
     def get_by_name(self, name: str) -> Group | None:
-        statement = select(Group).where(Group.name == name.strip().upper())
-        return self.session.scalar(statement)
+        normalized = normalize_group_name(name).casefold()
+        statement = select(Group).order_by(Group.id)
+
+        return next(
+            (
+                group
+                for group in self.session.scalars(statement)
+                if normalize_group_name(group.name).casefold() == normalized
+            ),
+            None,
+        )
 
     def get_all(self) -> list[Group]:
         return list(self.session.scalars(select(Group).order_by(Group.name)))

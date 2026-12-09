@@ -1,4 +1,5 @@
 """Typed payload and conversion helpers for the domain layer."""
+
 from typing import TypedDict
 
 from student_manager.domain.entities import StudentEntity

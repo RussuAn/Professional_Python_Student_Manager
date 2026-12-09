@@ -1,4 +1,5 @@
 """Database-backed business operations and transactional group transfers."""
+
 from __future__ import annotations
 
 from sqlalchemy import func, select

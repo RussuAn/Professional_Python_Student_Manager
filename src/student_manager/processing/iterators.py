@@ -1,4 +1,5 @@
 """Reusable iterators and generator helpers for streaming student records."""
+
 from __future__ import annotations
 
 from collections.abc import Iterable, Iterator

@@ -1,4 +1,5 @@
 """Collection-oriented operations from Lab 02, operating on the shared record type."""
+
 from __future__ import annotations
 
 from collections import Counter, defaultdict
@@ -45,7 +46,7 @@ def filter_students(
 
 def sort_students(
     students: Iterable[StudentRecord],
-    key: Callable[[StudentRecord], object] = lambda student: student.average_grade,
+    key: Callable[[StudentRecord], int | float | str] = (lambda student: student.average_grade),
     reverse: bool = False,
 ) -> list[StudentRecord]:
     return sorted(students, key=key, reverse=reverse)

@@ -3,7 +3,7 @@ services:
     build: .
     image: student-manager:1.0.0
     ports:
-      - "8000:8000"
+      - "8001:8000"
     environment:
       DATABASE_URL: sqlite:////app/data/students.db
       APP_ENV: production

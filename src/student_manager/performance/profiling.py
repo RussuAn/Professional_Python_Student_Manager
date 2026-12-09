@@ -1,4 +1,5 @@
 """Repeatable timing, cProfile output and peak Python-allocation measurement."""
+
 from __future__ import annotations
 
 import cProfile
@@ -21,7 +22,6 @@ def benchmark_repeated(function: Callable[[], Any], repeats: int = 5) -> list[fl
         function()
         measurements.append(time.perf_counter() - started)
     return measurements
-
 
 
 def benchmark_timeit(function: Callable[[], Any], repeats: int = 5) -> list[float]:

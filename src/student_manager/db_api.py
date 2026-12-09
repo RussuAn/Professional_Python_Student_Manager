@@ -1,4 +1,5 @@
 """Parameterized Python DB-API query retained alongside the ORM repository."""
+
 from __future__ import annotations
 
 import sqlite3

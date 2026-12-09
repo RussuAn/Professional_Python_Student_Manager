@@ -1,4 +1,5 @@
 """Run the Lab 09 performance comparison and save machine-readable results."""
+
 from __future__ import annotations
 
 import argparse

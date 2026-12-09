@@ -1,4 +1,5 @@
 """Named logger configuration without replacing application-wide handlers."""
+
 from __future__ import annotations
 
 import logging

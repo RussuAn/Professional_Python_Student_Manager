@@ -1,4 +1,5 @@
 """Validated value objects shared by the domain and persistence layers."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass

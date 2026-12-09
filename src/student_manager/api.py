@@ -1,4 +1,5 @@
 """REST API for students and groups; synchronous DB work runs in FastAPI's threadpool."""
+
 from __future__ import annotations
 
 from contextlib import asynccontextmanager

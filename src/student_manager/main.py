@@ -1,4 +1,5 @@
 """Interactive console entry point for the persistent student management system."""
+
 from __future__ import annotations
 
 from pathlib import Path
@@ -74,11 +75,11 @@ def main() -> None:
                         last_name = input("Прізвище: ")
                         group_name = input("Група: ")
                         grade = _read_grade()
-                        group = groups.get_by_name(group_name) or groups.add(group_name)
+                        student_group = groups.get_by_name(group_name) or groups.add(group_name)
                         student = Student(
                             first_name=first_name,
                             last_name=last_name,
-                            group_id=group.id,
+                            group_id=student_group.id,
                             average_grade=grade,
                         )
                         students.add(student)
@@ -87,8 +88,8 @@ def main() -> None:
                         _print_students(students.get_all())
                     elif command == "3":
                         student_id = int(input("ID студента: "))
-                        student = students.get_by_id(student_id)
-                        _print_students([student] if student else [])
+                        found_student = students.get_by_id(student_id)
+                        _print_students([found_student] if found_student else [])
                     elif command == "4":
                         _print_students(students.find_by_last_name(input("Прізвище: ")))
                     elif command == "5":
@@ -97,11 +98,11 @@ def main() -> None:
                         best = service.best_student()
                         _print_students([best] if best else [])
                     elif command == "7":
-                        group = groups.get_by_name(input("Група: "))
-                        if group is None:
+                        average_group = groups.get_by_name(input("Група: "))
+                        if average_group is None:
                             print("Групу не знайдено.")
                         else:
-                            average = service.group_average(group.id)
+                            average = service.group_average(average_group.id)
                             formatted = f"{average:.2f}" if average is not None else "немає даних"
                             print("Середній бал:", formatted)
                     elif command == "8":
@@ -111,11 +112,11 @@ def main() -> None:
                         print("Оцінку оновлено." if updated else "Студента не знайдено.")
                     elif command == "9":
                         student_id = int(input("ID студента: "))
-                        group = groups.get_by_name(input("Нова група: "))
-                        if group is None:
-                            new_group_name = input("Групу не знайдено. Введіть назву нової групи: ")
-                            group = groups.add(new_group_name)
-                        transfer_students(session, [student_id], group.id)
+                        group_name = input("Нова група: ")
+
+                        target_group = groups.get_or_create(group_name)
+
+                        transfer_students(session, [student_id], target_group.id)
                         print("Студента переведено.")
                     elif command == "10":
                         student_id = int(input("ID студента: "))
@@ -129,7 +130,9 @@ def main() -> None:
             # Keep the raw DB-API query available for the Lab 07 demonstration.
             parsed = make_url(settings.database_url)
             if parsed.get_backend_name() == "sqlite" and parsed.database not in (
-                None, "", ":memory:"
+                None,
+                "",
+                ":memory:",
             ):
                 db_api_rows = find_students_by_group(Path(parsed.database), "ФЕП-32")
                 print("DB-API приклад для ФЕП-32:", db_api_rows)
