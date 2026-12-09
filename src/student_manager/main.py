@@ -1,84 +1,140 @@
-from student_manager.models import Student
-from student_manager.services import (
-    add_student,
-    calculate_group_average,
-    filter_by_group,
-    find_best_student,
-    sort_by_grade,
-)
+"""Interactive console entry point for the persistent student management system."""
+from __future__ import annotations
+
+from pathlib import Path
+
+from sqlalchemy.engine import make_url
+
+from student_manager.config import get_settings
+from student_manager.database import engine_from_url, make_session_factory
+from student_manager.db_api import find_students_by_group
+from student_manager.models import Base, Student
+from student_manager.repositories import GroupRepository, StudentRepository
+from student_manager.services import StudentService, transfer_students
 
 
-def print_students(students: list[Student]) -> None:
+def _print_students(students: list[Student]) -> None:
     if not students:
         print("Студентів не знайдено.")
         return
-    print(f"{'Прізвище та ім’я':30} {'Група':10} {'Середній бал':>12}")
-    print("-" * 54)
+    print(f"{'ID':<6} {'Прізвище та ім’я':<30} {'Група':<12} {'Середній бал':>12}")
+    print("-" * 64)
     for student in students:
-        print(f"{student.full_name:30} {student.group:10} "
-              f"{student.average_grade:12.2f}")
+        group_name = student.group.name if student.group else str(student.group_id)
+        print(
+            f"{student.id:<6} {student.full_name:<30} "
+            f"{group_name:<12} {student.average_grade:>12.2f}"
+        )
 
 
-def read_student() -> Student:
-    first_name = input("Ім'я: ")
-    last_name = input("Прізвище: ")
-    group = input("Група: ")
+def _read_grade(prompt: str = "Середній бал (0–100): ") -> float:
+    raw = input(prompt).strip().replace(",", ".")
     try:
-        grade = float(input("Середній бал (0–100): ").replace(",", "."))
-    except ValueError:
-        raise ValueError("Середній бал потрібно ввести числом.") from None
-    return Student(first_name, last_name, group, grade)
+        return float(raw)
+    except ValueError as error:
+        raise ValueError("Середній бал потрібно ввести числом") from error
 
 
-def print_menu() -> None:
-    print("\n1. Додати студента")
-    print("2. Показати всіх студентів")
-    print("3. Знайти студентів за групою")
-    print("4. Визначити найкращого студента")
-    print("5. Обчислити середній бал групи")
-    print("6. Показати рейтинг за середнім балом")
-    print("0. Завершити роботу")
+def _print_menu() -> None:
+    print(
+        "\nСИСТЕМА ОБЛІКУ СТУДЕНТІВ\n"
+        "1. Додати студента\n"
+        "2. Показати всіх студентів\n"
+        "3. Знайти студента за ID\n"
+        "4. Знайти за прізвищем\n"
+        "5. Показати студентів групи\n"
+        "6. Визначити найкращого студента\n"
+        "7. Обчислити середній бал групи\n"
+        "8. Змінити середній бал\n"
+        "9. Перевести студента до іншої групи\n"
+        "10. Видалити студента\n"
+        "0. Завершити роботу"
+    )
 
 
 def main() -> None:
-    students: list[Student] = []
-    print("СИСТЕМА ОБЛІКУ СТУДЕНТІВ")
-    while True:
-        print_menu()
-        command = input("Оберіть дію: ").strip()
-        if command == "0":
-            print("Роботу завершено.")
-            break
-        if command == "1":
-            try:
-                student = read_student()
-                add_student(students, student)
-                print(f"Додано: {student.full_name}.")
-            except ValueError as error:
-                print(f"Помилка: {error}")
-        elif command == "2":
-            print_students(students)
-        elif command == "3":
-            group = input("Група для пошуку: ")
-            print_students(filter_by_group(students, group))
-        elif command == "4":
-            best = find_best_student(students)
-            if best is None:
-                print("Список порожній. Спочатку додайте студентів.")
-            else:
-                print("Найкращий студент:")
-                print_students([best])
-        elif command == "5":
-            group = input("Група для обчислення: ").strip().upper()
-            average = calculate_group_average(students, group)
-            if average is None:
-                print("У цій групі немає студентів.")
-            else:
-                print(f"Середній бал групи {group}: {average:.2f}")
-        elif command == "6":
-            print_students(sort_by_grade(students))
-        else:
-            print("Такої дії немає. Оберіть пункт від 0 до 6.")
+    settings = get_settings()
+    engine = engine_from_url(settings.database_url)
+    Base.metadata.create_all(engine)
+    session_factory = make_session_factory(engine)
+    try:
+        with session_factory() as session:
+            groups = GroupRepository(session)
+            students = StudentRepository(session)
+            service = StudentService(session)
+            while True:
+                _print_menu()
+                command = input("Оберіть дію: ").strip()
+                try:
+                    if command == "0":
+                        print("Роботу завершено.")
+                        break
+                    if command == "1":
+                        first_name = input("Ім'я: ")
+                        last_name = input("Прізвище: ")
+                        group_name = input("Група: ")
+                        grade = _read_grade()
+                        group = groups.get_by_name(group_name) or groups.add(group_name)
+                        student = Student(
+                            first_name=first_name,
+                            last_name=last_name,
+                            group_id=group.id,
+                            average_grade=grade,
+                        )
+                        students.add(student)
+                        print(f"Додано: {student.full_name} (ID {student.id}).")
+                    elif command == "2":
+                        _print_students(students.get_all())
+                    elif command == "3":
+                        student_id = int(input("ID студента: "))
+                        student = students.get_by_id(student_id)
+                        _print_students([student] if student else [])
+                    elif command == "4":
+                        _print_students(students.find_by_last_name(input("Прізвище: ")))
+                    elif command == "5":
+                        _print_students(students.find_by_group(input("Група: ")))
+                    elif command == "6":
+                        best = service.best_student()
+                        _print_students([best] if best else [])
+                    elif command == "7":
+                        group = groups.get_by_name(input("Група: "))
+                        if group is None:
+                            print("Групу не знайдено.")
+                        else:
+                            average = service.group_average(group.id)
+                            formatted = f"{average:.2f}" if average is not None else "немає даних"
+                            print("Середній бал:", formatted)
+                    elif command == "8":
+                        student_id = int(input("ID студента: "))
+                        new_grade = _read_grade("Новий середній бал: ")
+                        updated = students.update_grade(student_id, new_grade)
+                        print("Оцінку оновлено." if updated else "Студента не знайдено.")
+                    elif command == "9":
+                        student_id = int(input("ID студента: "))
+                        group = groups.get_by_name(input("Нова група: "))
+                        if group is None:
+                            new_group_name = input("Групу не знайдено. Введіть назву нової групи: ")
+                            group = groups.add(new_group_name)
+                        transfer_students(session, [student_id], group.id)
+                        print("Студента переведено.")
+                    elif command == "10":
+                        student_id = int(input("ID студента: "))
+                        deleted = students.delete(student_id)
+                        print("Студента видалено." if deleted else "Студента не знайдено.")
+                    else:
+                        print("Оберіть пункт від 0 до 10.")
+                except (ValueError, TypeError) as error:
+                    session.rollback()
+                    print(f"Помилка: {error}")
+            # Keep the raw DB-API query available for the Lab 07 demonstration.
+            parsed = make_url(settings.database_url)
+            if parsed.get_backend_name() == "sqlite" and parsed.database not in (
+                None, "", ":memory:"
+            ):
+                db_api_rows = find_students_by_group(Path(parsed.database), "ФЕП-32")
+                print("DB-API приклад для ФЕП-32:", db_api_rows)
+    finally:
+        engine.dispose()
 
 
 if __name__ == "__main__":
