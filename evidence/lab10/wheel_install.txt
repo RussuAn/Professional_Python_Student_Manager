@@ -3,5 +3,6 @@ Processing ./dist/student_manager-1.0.0-py3-none-any.whl
 Installing collected packages: student-manager
 Successfully installed student-manager-1.0.0
 isolated wheel import: OK
+package version: 1.0.0
 sample records: 6
 Grade: 91.50

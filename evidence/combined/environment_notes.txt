@@ -1,4 +1,7 @@
-Verification environment: Python 3.13.5, Linux.
-Docker CLI: not installed; Docker build/container were not executed.
-Ruff: not installed; lint/format checks are configured in CI but were not executed here.
-mypy: not installed; type check is configured in CI but was not executed here.
+Verification environment: Linux container, Python 3.13.5. Project metadata targets Python >=3.11; user instructions are written for Windows PowerShell.
+Docker CLI/Desktop was not installed in this environment. Dockerfile and docker-compose.yml are included, but no Docker image/container run is claimed.
+Ruff and mypy were not installed, and network access did not allow installing them. Their checks are configured in pyproject.toml and GitHub Actions; run them locally or inspect the Actions result.
+The standard `build` frontend was not installed. Wheel and source distribution were nevertheless built successfully through setuptools.build_meta, and the wheel was installed into an isolated target directory and imported.
+The 114 tests, 93% branch coverage, CSV import/export, performance benchmark, Alembic migration tests, wheel build, sdist build and isolated wheel import were executed in this environment.
+Performance measurements are from this Linux/Python 3.13 environment and are not Windows measurements.
+Some historical images in evidence/lab06 and evidence/lab08 are supplied visualizations from the original archives, not screenshots captured from the user's Windows desktop. See evidence/README.md.

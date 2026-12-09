@@ -1,6 +1,6 @@
 Integrated Student Manager verification
 ======================================
-Test suite: 109 passed.
+Test suite: 114 passed (see pytest_verbose.txt and coverage_branch.txt).
 Branch coverage: 93% (coverage.py report; see coverage_branch.txt).
 Python syntax compilation: passed.
 CSV -> JSON: 12 rows total, 7 valid, 5 invalid, 6 exported with minimum_grade=60 and tolerant mode.

@@ -1,8 +1,8 @@
-2026-12-09 08:09:36,391 | INFO | Student import/export started
-2026-12-09 08:09:36,392 | WARNING | Invalid record at line 8, field=average_grade: average_grade не є числом
-2026-12-09 08:09:36,392 | WARNING | Invalid record at line 9, field=average_grade: average_grade повинен бути в межах 0–100
-2026-12-09 08:09:36,392 | WARNING | Invalid record at line 10, field=first_name: Порожнє поле first_name
-2026-12-09 08:09:36,392 | WARNING | Invalid record at line 11, field=student_id: Некоректний student_id
-2026-12-09 08:09:36,393 | WARNING | Invalid record at line 12, field=average_grade: average_grade повинен бути в межах 0–100
-2026-12-09 08:09:36,396 | INFO | Student import/export finished in 0.004308 s
-2026-12-09 08:09:36,396 | INFO | Total=12, valid=7, invalid=5, exported=6
+2026-12-09 08:14:39,291 | INFO | Student import/export started
+2026-12-09 08:14:39,292 | WARNING | Invalid record at line 8, field=average_grade: average_grade не є числом
+2026-12-09 08:14:39,292 | WARNING | Invalid record at line 9, field=average_grade: average_grade повинен бути в межах 0–100
+2026-12-09 08:14:39,292 | WARNING | Invalid record at line 10, field=first_name: Порожнє поле first_name
+2026-12-09 08:14:39,292 | WARNING | Invalid record at line 11, field=student_id: Некоректний student_id
+2026-12-09 08:14:39,292 | WARNING | Invalid record at line 12, field=average_grade: average_grade повинен бути в межах 0–100
+2026-12-09 08:14:39,294 | INFO | Student import/export finished in 0.002591 s
+2026-12-09 08:14:39,294 | INFO | Total=12, valid=7, invalid=5, exported=6
