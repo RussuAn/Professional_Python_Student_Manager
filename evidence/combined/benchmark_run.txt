@@ -1,0 +1,4 @@
+   10000 records | Python=0.001589s | NumPy=0.000567s | speedup=2.80x
+  100000 records | Python=0.016523s | NumPy=0.004483s | speedup=3.69x
+  150000 records | Python=0.025169s | NumPy=0.006894s | speedup=3.65x
+Результати збережено: /mnt/data/Professional_Python_Student_Manager/evidence/lab09/combined_benchmark_results.json

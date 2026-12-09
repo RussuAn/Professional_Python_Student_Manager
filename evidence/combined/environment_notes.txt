@@ -1,0 +1,4 @@
+Verification environment: Python 3.13.5, Linux.
+Docker CLI: not installed; Docker build/container were not executed.
+Ruff: not installed; lint/format checks are configured in CI but were not executed here.
+mypy: not installed; type check is configured in CI but was not executed here.

@@ -1,0 +1,11 @@
+Integrated Student Manager verification
+======================================
+Test suite: 109 passed.
+Branch coverage: 93% (coverage.py report; see coverage_branch.txt).
+Python syntax compilation: passed.
+CSV -> JSON: 12 rows total, 7 valid, 5 invalid, 6 exported with minimum_grade=60 and tolerant mode.
+CSV -> SQLite adapter: integration tests cover successful import and strict-mode rollback.
+Performance benchmark: 10,000 / 100,000 / 150,000 records; Python vs NumPy, executors, cache, eager/lazy memory, timeit, cProfile and tracemalloc.
+Package: wheel and sdist built; wheel installed in an isolated target directory and imported successfully.
+Alembic: migration upgrade/downgrade integration test passed as part of the test suite.
+Docker, Ruff and mypy were not run in this environment; see environment_notes.txt.

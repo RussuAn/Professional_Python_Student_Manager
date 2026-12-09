@@ -1,3 +1,2 @@
-"""Консольний облік студентів та успішності груп."""
-
-__version__ = "0.1.0"
+"""Student Manager production package."""
+__version__ = "1.0.0"
